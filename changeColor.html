@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="vi">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Instagram Gradient Text</title>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+
+      body {
+        font-family: Arial, sans-serif;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        padding: 20px;
+      }
+
+      .container {
+        background: white;
+        padding: 40px;
+        border-radius: 20px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        max-width: 800px;
+        width: 100%;
+      }
+
+      h1 {
+        text-align: center;
+        color: #333;
+        margin-bottom: 30px;
+        font-size: 28px;
+      }
+
+      .input-group {
+        margin-bottom: 25px;
+      }
+
+      label {
+        display: block;
+        margin-bottom: 8px;
+        color: #555;
+        font-weight: bold;
+        font-size: 14px;
+      }
+
+      input[type="text"] {
+        width: 100%;
+        padding: 15px;
+        border: 2px solid #ddd;
+        border-radius: 10px;
+        font-size: 18px;
+        transition: border-color 0.3s;
+      }
+
+      input[type="text"]:focus {
+        outline: none;
+        border-color: #e1306c;
+      }
+
+      input[type="range"] {
+        width: 100%;
+        height: 8px;
+        -webkit-appearance: none;
+        appearance: none;
+        background: #ddd;
+        border-radius: 5px;
+        outline: none;
+      }
+
+      input[type="range"]::-webkit-slider-thumb {
+        -webkit-appearance: none;
+        appearance: none;
+        width: 20px;
+        height: 20px;
+        background: #e1306c;
+        border-radius: 50%;
+        cursor: pointer;
+      }
+
+      input[type="range"]::-moz-range-thumb {
+        width: 20px;
+        height: 20px;
+        background: #e1306c;
+        border-radius: 50%;
+        cursor: pointer;
+        border: none;
+      }
+
+      .size-value {
+        display: inline-block;
+        margin-left: 10px;
+        color: #666;
+        font-weight: bold;
+      }
+
+      .preview-box {
+        background: #f8f8f8;
+        padding: 60px 200px; /* Tăng padding */
+        border-radius: 15px;
+        text-align: center;
+        margin: 30px 0;
+        min-height: 200px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border: 3px dashed #ddd;
+        overflow: visible; /* Cho phép chữ tràn ra ngoài nếu cần */
+      }
+
+      .gradient-text {
+        /* Font chữ kiểu viết tay như Instagram */
+        font-family: "Brush Script MT", "Lucida Handwriting", cursive;
+        font-size: 80px; /* Kích thước chữ mặc định */
+        font-weight: bold;
+        background: linear-gradient(
+          45deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
+        /* Tạo hiệu ứng gradient từ cam -> đỏ -> hồng -> tím */
+        -webkit-background-clip: text; /* Cắt background theo hình dạng chữ */
+        -webkit-text-fill-color: transparent; /* Làm chữ trong suốt để thấy gradient */
+        background-clip: text;
+        display: inline-block;
+        line-height: 1.2;
+        text-align: center;
+        padding: 0 60px; /* Thêm padding 2 bên để chữ không bị cắt */
+        word-break: keep-all; /* Không cho chữ bị cắt giữa từ */
+      }
+
+      .button-group {
+        display: flex;
+        gap: 15px;
+        justify-content: center;
+        flex-wrap: wrap;
+      }
+
+      button {
+        padding: 15px 30px;
+        border: none;
+        border-radius: 10px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: all 0.3s;
+        box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+      }
+
+      .btn-download {
+        background: linear-gradient(
+          45deg,
+          #f09433 0%,
+          #e6683c 25%,
+          #dc2743 50%,
+          #cc2366 75%,
+          #bc1888 100%
+        );
+        color: white;
+      }
+
+      .btn-download:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+      }
+
+      .btn-copy {
+        background: #4caf50;
+        color: white;
+      }
+
+      .btn-copy:hover {
+        background: #45a049;
+        transform: translateY(-2px);
+      }
+
+      .info-box {
+        background: #fff3cd;
+        border-left: 4px solid #ffc107;
+        padding: 15px;
+        margin-top: 20px;
+        border-radius: 5px;
+      }
+
+      .info-box h3 {
+        color: #856404;
+        margin-bottom: 10px;
+        font-size: 16px;
+      }
+
+      .info-box ul {
+        margin-left: 20px;
+        color: #856404;
+      }
+
+      .info-box li {
+        margin: 5px 0;
+        font-size: 14px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <h1>🎨 Tạo Chữ Gradient Kiểu Instagram</h1>
+
+      <!-- Ô nhập text -->
+      <div class="input-group">
+        <label for="textInput">✍️ Nhập chữ của bạn:</label>
+        <input
+          type="text"
+          id="textInput"
+          placeholder="Ví dụ: Instagram, Yêu, Hello..."
+          value="VIỆT"
+        />
+      </div>
+
+      <!-- Thanh điều chỉnh kích thước -->
+      <div class="input-group">
+        <label for="sizeRange"
+          >📏 Kích thước chữ:
+          <span class="size-value" id="sizeValue">80px</span></label
+        >
+        <input type="range" id="sizeRange" min="30" max="200" value="80" />
+      </div>
+
+      <!-- Khung hiển thị chữ gradient -->
+      <div class="preview-box">
+        <div class="gradient-text" id="previewText">VIỆT</div>
+      </div>
+
+      <!-- Nút chức năng -->
+      <div class="button-group">
+        <button class="btn-download" onclick="downloadImage()">
+          📥 Tải ảnh PNG
+        </button>
+        <button class="btn-copy" onclick="copyCSS()">📋 Copy CSS</button>
+      </div>
+
+      <!-- Hướng dẫn -->
+      <div class="info-box">
+        <h3>💡 Hướng dẫn sử dụng:</h3>
+        <ul>
+          <li>Nhập chữ bạn muốn vào ô trên</li>
+          <li>Kéo thanh trượt để điều chỉnh kích thước</li>
+          <li>Click "Tải ảnh PNG" để tải về máy</li>
+          <li>Hoặc "Copy CSS" để dùng code trên website</li>
+        </ul>
+      </div>
+    </div>
+
+    <script>
+      const textInput = document.getElementById("textInput"); // Lấy ô input nhập text
+      const sizeRange = document.getElementById("sizeRange"); // Lấy thanh kéo size
+      const sizeValue = document.getElementById("sizeValue"); // Lấy chữ hiển thị giá trị size
+      const previewText = document.getElementById("previewText"); // Lấy chữ preview
+
+      // Khi người dùng gõ chữ, cập nhật preview ngay lập tức
+      textInput.addEventListener("input", function () {
+        previewText.textContent = this.value || "VIỆT"; // Nếu không có gì thì hiện "VIỆT"
+      });
+
+      // Khi kéo thanh size, thay đổi kích thước chữ
+      sizeRange.addEventListener("input", function () {
+        const size = this.value; // Lấy giá trị size hiện tại
+        sizeValue.textContent = size + "px"; // Hiển thị size bên cạnh thanh kéo
+        previewText.style.fontSize = size + "px"; // Áp dụng size cho chữ preview
+      });
+
+      // Hàm tải ảnh PNG
+      function downloadImage() {
+        const text = textInput.value || "VIỆT"; // Lấy text từ input
+        const size = sizeRange.value; // Lấy size từ thanh kéo
+
+        // Tạo canvas để vẽ chữ gradient
+        const canvas = document.createElement("canvas");
+        const ctx = canvas.getContext("2d");
+
+        // Set kích thước canvas
+        canvas.width = 1200; // Chiều rộng canvas
+        canvas.height = 400; // Chiều cao canvas
+
+        // Tô nền trong suốt
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+        // Thiết lập font chữ
+        ctx.font = `bold ${size * 2}px "Brush Script MT", cursive`; // Font và size
+        ctx.textAlign = "center"; // Canh giữa chữ
+        ctx.textBaseline = "middle"; // Canh giữa theo chiều dọc
+
+        // Tạo gradient cho chữ (từ cam -> hồng -> tím)
+        const gradient = ctx.createLinearGradient(0, 0, canvas.width, 0);
+        gradient.addColorStop(0, "#f09433"); // Cam
+        gradient.addColorStop(0.25, "#e6683c"); // Cam đậm
+        gradient.addColorStop(0.5, "#dc2743"); // Đỏ
+        gradient.addColorStop(0.75, "#cc2366"); // Hồng
+        gradient.addColorStop(1, "#bc1888"); // Tím
+
+        ctx.fillStyle = gradient; // Áp dụng gradient
+        ctx.fillText(text, canvas.width / 2, canvas.height / 2); // Vẽ chữ vào giữa canvas
+
+        // Chuyển canvas thành ảnh PNG và tải về
+        canvas.toBlob(function (blob) {
+          const url = URL.createObjectURL(blob); // Tạo URL tạm cho ảnh
+          const a = document.createElement("a"); // Tạo link download
+          a.href = url;
+          a.download = "instagram-gradient-text.png"; // Tên file
+          a.click(); // Tự động click để tải
+          URL.revokeObjectURL(url); // Xóa URL tạm sau khi tải xong
+        });
+      }
+
+      // Hàm copy CSS code
+      function copyCSS() {
+        // CSS code để tạo chữ gradient
+        const cssCode = `.gradient-text {
+    font-family: 'Brush Script MT', cursive;
+    font-size: 80px;
+    font-weight: bold;
+    background: linear-gradient(45deg, #f09433 0%, #e6683c 25%, #dc2743 50%, #cc2366 75%, #bc1888 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}`;
+
+        // Copy vào clipboard
+        navigator.clipboard.writeText(cssCode).then(function () {
+          alert(
+            "✅ Đã copy CSS code! Bạn có thể paste vào file CSS của mình!!."
+          ); // Thông báo thành công
+        });
+      }
+    </script>
+  </body>
+</html>
